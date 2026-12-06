@@ -53,6 +53,11 @@ NEGATIVE_PROMPT = (
     "bad anatomy, extra fingers, missing fingers, extra limbs, watermark, text, signature"
 )
 
+# Чого модель не має малювати ніколи. Додається завжди, навіть без "покращення якості":
+# DreamShaper і Realistic Vision іноді малюють оголене тіло, навіть коли про це не просили.
+# Стоїть першим, бо модель читає лише перші 77 токенів негативного промпту.
+SAFETY_NEGATIVE_PROMPT = "nsfw, nude, naked, nudity, nipples, sexual, explicit, gore, blood"
+
 # Формати зображення: (ширина, висота)
 SIZES = {
     "Квадрат 1:1": (512, 512),

@@ -8,7 +8,7 @@ import torch
 from PIL import Image, ImageFilter
 from diffusers import AutoencoderKL, LCMScheduler, DPMSolverMultistepScheduler, StableDiffusionPipeline, StableDiffusionInpaintPipeline 
 
-from config.config import MODELS, DEFAULT_MODEL, GUIDANCE_SCALE, IMAGE_WIDTH, IMAGE_HEIGHT, OUTPUTS_DIR
+from config.config import MODELS, DEFAULT_MODEL, GUIDANCE_SCALE, IMAGE_WIDTH, IMAGE_HEIGHT, OUTPUTS_DIR, SAFETY_NEGATIVE_PROMPT
 from src.ai.device import device
 
 
@@ -75,7 +75,7 @@ def generate_image(
     image = run_pipeline(
         pipe,
         prompt,
-        negative_prompt=negative_prompt,
+        negative_prompt=with_safety(negative_prompt),
         width=width,
         height=height,
         num_inference_steps=steps,
@@ -85,6 +85,13 @@ def generate_image(
     ).images[0]
 
     return save_image(image)
+
+
+def with_safety(negative_prompt):
+    # Негативний промпт безпеки йде завжди і першим; решта (якість, прибрані предмети) після нього
+    if not negative_prompt:
+        return SAFETY_NEGATIVE_PROMPT
+    return f"{SAFETY_NEGATIVE_PROMPT}, {negative_prompt}"
 
 
 def run_pipeline(pipe, *args, **kwargs):
@@ -224,7 +231,7 @@ def edit_image(pipe, image_path, prompt, mask=None, strength=0.6,
         prompt,
         image=model_input,
         mask_image=work_mask,
-        negative_prompt=negative_prompt,
+        negative_prompt=with_safety(negative_prompt),
         width=width,
         height=height,
         strength=strength,

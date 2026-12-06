@@ -36,6 +36,7 @@ from config.config import (
     DEFAULT_REASONING,
     DEVELOPER,
 )
+from src.ai.content_filter import Blocked, screen
 from src.backend.services.chat_store import ChatStore
 from src.backend.services.settings_store import SettingsStore
 from src.frontend import theme
@@ -2454,7 +2455,11 @@ class LinumApp(ctk.CTk):
             second_image = None
             first_prompt = None
             scene = []  # макет від Архітектора: [{"name", "box"}], порожній, якщо його немає
+            # Фільтр (src/ai/content_filter.py): заборонене не малюємо. Перевіряємо ще до
+            # Архітектора, а переклад перевіримо ще раз, коли він з'явиться.
+            photo_rules = {"photo": source is not None, "targets": targets, "remove": remove}
             try:
+                screen(prompt, english, **photo_rules)
                 from src.ai.generator import edit_image, generate_image, load_model, save_image
                 from src.ai.translator import to_english
 
@@ -2487,6 +2492,7 @@ class LinumApp(ctk.CTk):
                         english, language = to_english(prompt)
                     else:
                         english, language = prompt, "en"
+                    screen(english, **photo_rules)
                 self.after(0, self._on_translated, english, language)
                 full_prompt = english
                 if scene:
@@ -2615,6 +2621,9 @@ class LinumApp(ctk.CTk):
                                 path, english = first_image, first_prompt
             except Cancelled:
                 self.after(0, self._deliver, job, self._on_stopped)
+                return
+            except Blocked as blocked:
+                self.after(0, self._deliver, job, self._on_blocked, blocked.category)
                 return
             except Exception as error:
                 self.after(0, self._deliver, job, self._on_generate_failed, error)
@@ -2752,6 +2761,11 @@ class LinumApp(ctk.CTk):
         if message.get("review"):
             # Критик знайшов помилку: Вчитель зробить з неї урок, щоб Автор її більше не повторював
             self.queue_lesson(message, None)
+
+    def _on_blocked(self, category):
+        # Фільтр не дозволив малювати: прибираємо картку очікування і пояснюємо чому
+        self._on_stopped()
+        self.set_status(t("blocked").format(reason=t("blocked_" + category)))
 
     def _on_generate_failed(self, error):
         self._set_busy(False)
