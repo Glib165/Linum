@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Можливості Linum</title>
+    <meta name="description" content="Що вміє Linum: розмова з Gaia, малювання, редагування фото словами, точне перефарбування, самонавчання, пам'ять і безпечний фільтр.">
+    <meta property="og:image" content="images/social-preview.png">
+    <link rel="icon" href="images/linum-icon.jpg">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body data-field="dust">
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <nav class="site-nav">
+        <a class="logo" href="index.html"><img src="images/linum-icon.jpg" alt="">Linum</a>
+        <div class="links">
+            <a href="index.html">Головна</a>
+            <a href="features.html" aria-current="page">Можливості</a>
+            <a href="models.html">Моделі</a>
+            <a href="intelligence.html">Intelligence</a>
+            <a href="biocore.html">BioCore</a>
+            <a href="roadmap.html">Розвиток</a>
+        </div>
+        <a class="cta" href="download.html">Завантажити</a>
+    </nav>
+
+    <main class="page">
+        <div class="wrap">
+            <header class="hero split">
+                <div>
+                    <span class="status">Linum 2.0.1 · вже можна завантажити</span>
+                    <h1>Просто напишіть, <em>що</em> хочете</h1>
+                    <p class="lead">Linum — це ШІ-студія у вигляді чату. Ви говорите з Gaia звичайними словами, а вона відповідає, малює нові картинки й змінює ваші фото. Усе на вашому комп'ютері.</p>
+                    <div class="actions">
+                        <a class="btn" href="download.html">Завантажити Linum</a>
+                        <a class="btn ghost" href="#edit">Редагування фото</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="chat" aria-label="Приклад розмови з Linum">
+                        <div class="chat-head"><i></i><i></i><i></i><span>Linum · Gaia 3.7 · Середній</span></div>
+                        <div class="chat-body" id="chatBody"></div>
+                        <div class="chat-input"><span>Напишіть Linum...</span><b>Надіслати</b></div>
+                    </div>
+                    <p class="muted" style="font-size:12px;margin-top:10px">Ілюстрація: так виглядає розмова. Картинки в прикладі намальовані сайтом, а не Linum.</p>
+                </div>
+            </header>
+
+            <section class="section reveal">
+                <span class="label">Розмова</span>
+                <h2>Gaia розуміє вас будь-якою мовою</h2>
+                <p class="intro">Пишіть українською, англійською чи будь-якою іншою мовою. Gaia відповідає тією ж мовою і сама вирішує, що зробити: просто відповісти, намалювати нове чи змінити фото, яке ви надіслали.</p>
+                <div class="grid">
+                    <article class="tile">
+                        <span class="tag">Чат</span>
+                        <h3>Відповідає на питання</h3>
+                        <p>Не лише малює: пояснює, радить, допомагає придумати ідею для картинки.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Рівні міркувань</span>
+                        <h3>Низький, Середній, Високий, Ультра</h3>
+                        <p>Від миттєвих відповідей до глибоких: спершу обдумати запит, потім перевірити готову картинку.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Профіль</span>
+                        <h3>Знає, з ким говорить</h3>
+                        <p>Ваше ім'я, фото і кілька слів про себе. Gaia звертається до вас так, як вам зручно.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Керування</span>
+                        <h3>Кнопка «Стоп»</h3>
+                        <p>Передумали? Зупиніть роздуми чи малювання одним натисканням.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Малювання</span>
+                <h2>Від опису до картинки за секунди</h2>
+                <p class="intro">Gaia перетворює ваше прохання на детальний опис для художника. З версії 2.0 спершу працює Архітектор: він розставляє предмети на сцені рамками, і лише потім художник малює. Тому «кіт ліворуч, собака праворуч» виходить саме так.</p>
+                <div class="grid">
+                    <article class="tile">
+                        <span class="tag">Три художники</span>
+                        <h3>Fornax, Gaia, Cygnus</h3>
+                        <p>Швидкий, збалансований і фотореалістичний. <a href="models.html" style="color:var(--accent)">Про моделі</a></p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Варіанти</span>
+                        <h3>До 4 картинок за раз</h3>
+                        <p>Попросіть кілька варіантів і виберіть той, що подобається найбільше.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Формати</span>
+                        <h3>Квадрат, портрет, альбом</h3>
+                        <p>1:1, 2:3 і 3:2. Для аватарки, постера чи шпалер.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Архітектор</span>
+                        <h3>Макет сцени до малювання</h3>
+                        <p>До восьми предметів, кожен на своєму місці, ще до того, як з'явиться перший піксель.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Стилі</span>
+                <h2>Вісім готових стилів і будь-які ваші</h2>
+                <p class="intro">Виберіть стиль одним натисканням або опишіть свій звичайними словами: «як старі радянські листівки», «неон і дощ». Linum запам'ятає його для наступних картинок.</p>
+                <div class="grid">
+                    <article class="tile"><h3>Фото</h3><p>35 мм, природне світло, різкість.</p></article>
+                    <article class="tile"><h3>Кіно</h3><p>Кадр з фільму, драматичне світло.</p></article>
+                    <article class="tile"><h3>Аніме</h3><p>Чисті лінії, яскраві кольори.</p></article>
+                    <article class="tile"><h3>Олійний живопис</h3><p>Видимі мазки, глибокі кольори.</p></article>
+                    <article class="tile"><h3>Акварель</h3><p>М'які розливи, текстура паперу.</p></article>
+                    <article class="tile"><h3>3D</h3><p>Студійне світло, багато деталей.</p></article>
+                    <article class="tile"><h3>Піксель-арт</h3><p>16 біт, як у ретро-іграх.</p></article>
+                    <article class="tile"><h3>Ескіз</h3><p>Олівець, графіт, тонкі лінії.</p></article>
+                </div>
+            </section>
+
+            <section class="section reveal" id="edit">
+                <span class="label">Редагування фото</span>
+                <h2>Змінюйте свої фото словами</h2>
+                <p class="intro">Прикріпіть фото або вставте його через Ctrl+V і скажіть, що змінити. Linum знаходить потрібний предмет, обводить його точний контур і змінює лише його. Фото лишається в повному розмірі, все інше не чіпається.</p>
+                <div class="asks">
+                    <div class="ask-row"><p class="q">«Прибери людину на фоні»</p><p class="a">Знаходить її, прибирає і домальовує фон</p></div>
+                    <div class="ask-row"><p class="q">«Зроби машину червоною»</p><p class="a">Перефарбовує піксель у піксель, зберігає тіні й блиск</p></div>
+                    <div class="ask-row"><p class="q">«Поміняй кольори місцями»</p><p class="a">Точна математика кольору, а не перемальовування</p></div>
+                    <div class="ask-row"><p class="q">«Додай кота на диван»</p><p class="a">Вирішує, де саме, і малює кота лише там</p></div>
+                    <div class="ask-row"><p class="q">«Зроби з цього фото зиму»</p><p class="a">Змінює сезон, час доби чи стиль усього фото</p></div>
+                    <div class="ask-row"><p class="q">Кнопка «×2» під картинкою</p><p class="a">Збільшує вдвічі й дорисовує дрібні деталі</p></div>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Як Linum знаходить предмет</span>
+                <h2>Чотири кроки точного редагування</h2>
+                <div class="flow">
+                    <div class="flow-step"><h3>Бачить</h3><p>Gaia дивиться на фото і показує рамку, де стоїть предмет.</p></div>
+                    <div class="flow-step"><h3>Обводить</h3><p>SAM малює точний контур предмета всередині рамки.</p></div>
+                    <div class="flow-step"><h3>Змінює</h3><p>Художник домальовує, або перефарбування міняє колір у просторі Lab.</p></div>
+                    <div class="flow-step"><h3>Зберігає</h3><p>Зміна вклеюється в оригінал. Решта пікселів та сама.</p></div>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Пам'ять</span>
+                <h2>Linum пам'ятає вас, і ви це бачите</h2>
+                <p class="intro">Розкажіть про себе, і Gaia запам'ятає: як до вас звертатися, які кольори ви любите, що вам не подобається. Ці факти вона читає в кожному новому чаті. Усі вони видно в Налаштування -> Пам'ять, і будь-який можна видалити.</p>
+                <div class="asks">
+                    <div class="ask-row"><p class="q">«Я люблю темні, похмурі тони»</p><p class="a">Враховує у всіх наступних картинках</p></div>
+                    <div class="ask-row"><p class="q">«Звертайся до мене на "ти"»</p><p class="a">Запам'ятовує між чатами</p></div>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Самонавчання</span>
+                <h2>Кожна версія розумніша за попередню</h2>
+                <p class="intro">Розробники Linum тренують його агентами. Тренер вигадує складні завдання, Автор пише опис, художник малює, Критик шукає помилки, а Вчитель записує урок у зошит. Ви отримуєте вже навчений Linum: нові уроки приходять з оновленнями.</p>
+                <div class="grid">
+                    <article class="tile"><span class="tag">Агент 1</span><h3>Тренер</h3><p>Вигадує завдання, на яких Linum може помилитися.</p></article>
+                    <article class="tile"><span class="tag">Агент 2</span><h3>Автор</h3><p>Пише для художника детальний опис картинки.</p></article>
+                    <article class="tile"><span class="tag">Агент 3</span><h3>Критик</h3><p>Дивиться на результат і знаходить, що вийшло не так.</p></article>
+                    <article class="tile"><span class="tag">Агент 4</span><h3>Вчитель</h3><p>Робить з помилки урок, щоб вона не повторилася.</p></article>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Безпека</span>
+                <h2>Фільтр, який не вимкнути</h2>
+                <p class="intro">З версії 2.0.1 Linum перевіряє кожен запит перед малюванням: і ваш текст, і його англійський переклад. Якщо запит порушує правило, картинка не малюється, а ви бачите, чому. Зброя, битви, лицарі й солдати дозволені.</p>
+                <div class="grid">
+                    <article class="tile"><h3>Діти</h3><p>Жодного відвертого чи спокусливого змісту з дітьми.</p></article>
+                    <article class="tile"><h3>Оголеність</h3><p>Заборонена повністю, навіть «мистецька».</p></article>
+                    <article class="tile"><h3>Жорстокість</h3><p>Без крові, нутрощів і катувань.</p></article>
+                    <article class="tile"><h3>Самоушкодження</h3><p>Такі запити не виконуються.</p></article>
+                    <article class="tile"><h3>Наркотики</h3><p>Без наркотиків і їх вживання.</p></article>
+                    <article class="tile"><h3>Чужі фото</h3><p>Linum не «знімає одяг» з людей на фото.</p></article>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Програма</span>
+                <h2>Зручно, як у сучасних чатах</h2>
+                <div class="grid">
+                    <article class="tile"><h3>Чати й проєкти</h3><ul><li>Закріпити і перейменувати</li><li>Проєкти і розділи</li><li>Архів</li><li>Відкрити в новому вікні</li></ul></article>
+                    <article class="tile"><h3>Інтерфейс</h3><ul><li>Українська, англійська, російська</li><li>Світла й темна тема</li><li>Шрифт чату Linum Serif</li></ul></article>
+                    <article class="tile"><h3>Оновлення</h3><ul><li>Перевіряє нові версії сам</li><li>Оновлення одним натисканням</li><li>Чати й моделі лишаються</li></ul></article>
+                    <article class="tile"><h3>Приватність</h3><ul><li>Працює без інтернету</li><li>Без акаунтів і підписок</li><li>Жодне фото не йде в хмару</li></ul></article>
+                </div>
+            </section>
+
+            <a class="next-page" href="models.html">
+                <div><span>Далі</span><b>Моделі Linum</b></div>
+                <span>Fornax, Gaia, Cygnus -></span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-foot">
+        <div class="wrap">
+            <div>
+                <div class="brand-line"><img src="images/linum-icon.jpg" alt="">Linum</div>
+                <p>Локальна ШІ-студія з чат-асистентом. Версія 2.0.1. Код за ліцензією MIT.</p>
+            </div>
+            <div><h4>Linum</h4><ul><li><a href="features.html">Можливості</a></li><li><a href="models.html">Моделі</a></li><li><a href="roadmap.html">Розвиток</a></li><li><a href="download.html">Завантажити</a></li></ul></div>
+            <div><h4>Майбутнє</h4><ul><li><a href="intelligence.html">Linum Intelligence</a></li><li><a href="biocore.html">Linum BioCore</a></li></ul></div>
+            <div><h4>Посилання</h4><ul><li><a href="https://github.com/Glib165/Linum">GitHub</a></li><li><a href="https://github.com/Glib165/Linum/releases/latest">Релізи</a></li><li><a href="https://huggingface.co/Glib165/Linum">Hugging Face</a></li></ul></div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+    <script>
+    {
+        // Демо чату: повідомлення з'являються по черзі, картинку малює сайт (небо, гори або місто)
+        const body = document.getElementById("chatBody");
+        const scenes = [
+            { ask: "Намалюй нічне місто майбутнього в стилі аніме", think: "Архітектор розставляє будинки", art: "city", reply: "Готово. Нічне місто, неон і дощ. Намалювати ще кілька варіантів?" },
+            { ask: "Гори на світанку, акварель", think: "Gaia пише опис для художника", art: "mountains", reply: "Ось гори на світанку в акварелі. Можу зробити теплішим чи додати озеро." },
+            { ask: "Я люблю темні, похмурі тони", think: "Gaia запам'ятовує", art: null, reply: "Запам'ятала. Наступні картинки будуть темнішими й похмурішими." },
+        ];
+
+        function paint(canvas, kind) {
+            const s = 440;
+            canvas.width = s; canvas.height = s;
+            const c = canvas.getContext("2d");
+            if (kind === "city") {
+                const g = c.createLinearGradient(0, 0, 0, s);
+                g.addColorStop(0, "#07081a"); g.addColorStop(0.6, "#2a1440"); g.addColorStop(1, "#5AA9DA");
+                c.fillStyle = g; c.fillRect(0, 0, s, s);
+                c.fillStyle = "#f3e9ff";
+                for (let i = 0; i < 60; i++) { c.globalAlpha = Math.random() * 0.8; c.fillRect(Math.random() * s, Math.random() * s * 0.5, 1.5, 1.5); }
+                c.globalAlpha = 1;
+                c.fillStyle = "#fde7ff"; c.beginPath(); c.arc(330, 90, 34, 0, 6.3); c.fill();
+                for (let layer = 0; layer < 3; layer++) {
+                    c.fillStyle = ["#1a0f33", "#120a26", "#06040f"][layer];
+                    let x = -10;
+                    while (x < s) {
+                        const w = 24 + Math.random() * 46, h = 120 + Math.random() * 180 - layer * 40 + layer * 70;
+                        c.fillRect(x, s - h, w, h);
+                        c.fillStyle = layer === 2 ? "#5AA9DA" : "#ff7bd5";
+                        for (let wy = s - h + 10; wy < s - 10; wy += 14) {
+                            for (let wx = x + 5; wx < x + w - 6; wx += 9) if (Math.random() < 0.28) c.fillRect(wx, wy, 3, 5);
+                        }
+                        c.fillStyle = ["#1a0f33", "#120a26", "#06040f"][layer];
+                        x += w + 4;
+                    }
+                }
+            } else {
+                const g = c.createLinearGradient(0, 0, 0, s);
+                g.addColorStop(0, "#f6d7b8"); g.addColorStop(0.55, "#f4b7a0"); g.addColorStop(1, "#8fb3cf");
+                c.fillStyle = g; c.fillRect(0, 0, s, s);
+                c.fillStyle = "rgba(255,240,210,0.9)"; c.beginPath(); c.arc(140, 170, 40, 0, 6.3); c.fill();
+                const tones = ["rgba(120,140,170,0.55)", "rgba(80,100,135,0.7)", "rgba(45,60,90,0.85)"];
+                tones.forEach(function (tone, i) {
+                    c.fillStyle = tone; c.beginPath(); c.moveTo(0, s);
+                    for (let x = 0; x <= s; x += 20) c.lineTo(x, 220 + i * 60 - Math.abs(Math.sin(x / (70 + i * 25) + i)) * (120 - i * 20) + Math.random() * 8);
+                    c.lineTo(s, s); c.fill();
+                });
+            }
+        }
+
+        function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+        function add(cls, text) {
+            const el = document.createElement("div");
+            el.className = "msg " + cls;
+            if (text) el.textContent = text;
+            body.appendChild(el);
+            return el;
+        }
+
+        async function play() {
+            let i = 0;
+            for (;;) {
+                const scene = scenes[i % scenes.length];
+                body.innerHTML = "";
+                add("me", scene.ask);
+                await wait(900);
+                const think = add("think", scene.think);
+                await wait(1700);
+                think.remove();
+                if (scene.art) {
+                    const art = add("art");
+                    const cv = document.createElement("canvas");
+                    art.appendChild(cv);
+                    paint(cv, scene.art);
+                    await wait(500);
+                }
+                add("bot", scene.reply);
+                await wait(4200);
+                i++;
+            }
+        }
+        play();
+    }
+    </script>
+</body>
+</html>

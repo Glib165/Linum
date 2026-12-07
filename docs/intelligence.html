@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Linum Intelligence</title>
+    <meta name="description" content="Linum Intelligence: власний штучний інтелект Linum. Без Gemma, наші моделі, навчені з нуля. Перший випуск на 1 000 000 параметрів.">
+    <meta property="og:image" content="images/social-preview.png">
+    <link rel="icon" href="images/linum-icon.jpg">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body data-field="net">
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <nav class="site-nav">
+        <a class="logo" href="index.html"><img src="images/linum-icon.jpg" alt="">Linum</a>
+        <div class="links">
+            <a href="index.html">Головна</a>
+            <a href="features.html">Можливості</a>
+            <a href="models.html">Моделі</a>
+            <a href="intelligence.html" aria-current="page">Intelligence</a>
+            <a href="biocore.html">BioCore</a>
+            <a href="roadmap.html">Розвиток</a>
+        </div>
+        <a class="cta" href="download.html">Завантажити</a>
+    </nav>
+
+    <main class="page">
+        <div class="wrap">
+            <header class="hero">
+                <span class="status">У розробці · ще не випущено</span>
+                <h1>Linum <em>Intelligence</em></h1>
+                <p class="lead">Наш власний штучний інтелект. Не Gemma і не чужа модель з новою назвою, а моделі, які команда Linum створює і навчає сама, з першого параметра.</p>
+                <div class="actions">
+                    <a class="btn" href="#why">Навіщо це</a>
+                    <a class="btn ghost" href="#milestone">Коли вихід</a>
+                </div>
+            </header>
+
+            <section class="section reveal">
+                <p class="statement">Сьогодні Linum думає <em>чужим</em> мозком. Завтра він думатиме своїм.</p>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Що це</span>
+                <h2>Новий мозок для Linum</h2>
+                <p class="intro">Зараз Gaia, мозок Linum, зібрана на основі Gemma 4 від Google: ми дали їй ім'я, характер і правила, але саму модель навчали не ми. Linum Intelligence — це заміна цьому мозку: власна архітектура, власне навчання, власні ваги.</p>
+                <div class="compare">
+                    <div>
+                        <h3>Зараз · Gaia 3.7</h3>
+                        <ul>
+                            <li><span>Основа</span><span>Gemma 4 від Google</span></li>
+                            <li><span>Хто навчав</span><span>Google</span></li>
+                            <li><span>Що робить Linum</span><span>Особистість і правила</span></li>
+                            <li><span>Де працює</span><span>Ваш комп'ютер</span></li>
+                        </ul>
+                    </div>
+                    <div class="next">
+                        <h3>Потім · Linum Intelligence</h3>
+                        <ul>
+                            <li><span>Основа</span><span>Власні моделі Linum</span></li>
+                            <li><span>Хто навчає</span><span>Команда Linum</span></li>
+                            <li><span>Що робить Linum</span><span>Усе, від першого параметра</span></li>
+                            <li><span>Де працюватиме</span><span>Ваш комп'ютер</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section reveal" id="why">
+                <span class="label">Навіщо</span>
+                <h2>Чому ми робимо свій ШІ</h2>
+                <div class="grid two">
+                    <article class="tile">
+                        <span class="tag">Незалежність</span>
+                        <h3>Ніхто не вирішує за нас</h3>
+                        <p>Коли мозок свій, ми не залежимо від чужих ліцензій, оновлень і рішень. Linum розвивається так, як вирішує команда Linum.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Під задачу</span>
+                        <h3>Створений для творчості</h3>
+                        <p>Великі моделі вміють усе потроху. Linum Intelligence вчиться саме того, що потрібно Linum: розуміти прохання про картинки, писати опис для художника, бачити помилки.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Легкість</span>
+                        <h3>Швидше на звичайних комп'ютерах</h3>
+                        <p>Модель, зроблена під одну справу, може бути набагато меншою. Менше пам'яті, швидші відповіді, менше вимог до відеокарти.</p>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Приватність</span>
+                        <h3>Як і весь Linum: локально</h3>
+                        <p>Linum Intelligence працюватиме на вашому комп'ютері. Без хмари, без акаунтів, без відправки ваших чатів кудись.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section reveal" id="milestone">
+                <span class="label">Перший випуск</span>
+                <h2>Випускаємо, коли модель досягне мільйона параметрів</h2>
+                <p class="intro">Параметр — це одне число всередині нейромережі, яке вона підлаштовує під час навчання. Що більше параметрів, то більше модель може запам'ятати й зрозуміти. Ми почнемо з першої мети й будемо рости далі.</p>
+                <div class="meter">
+                    <div class="big">1 000 000<small>параметрів</small></div>
+                    <div class="bar"><i></i></div>
+                    <div class="scale"><span>Навчання триває</span><span>Мета першого випуску</span></div>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Шлях</span>
+                <h2>Від першого параметра до мозку Linum</h2>
+                <div class="flow">
+                    <div class="flow-step now"><h3>Зараз</h3><p>Будуємо і навчаємо власні моделі. Linum працює на Gaia 3.7.</p></div>
+                    <div class="flow-step"><h3>1 млн параметрів</h3><p>Перший публічний випуск Linum Intelligence.</p></div>
+                    <div class="flow-step"><h3>У Linum</h3><p>Linum Intelligence стає мозком Linum замість Gemma.</p></div>
+                    <div class="flow-step"><h3>Далі</h3><p>Більші й розумніші версії з кожним оновленням.</p></div>
+                </div>
+                <p class="note" style="margin-top:24px">Дати не називаємо: випуск буде тоді, коли модель буде готова, а не раніше.</p>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Місце в Linum</span>
+                <h2>Що зміниться для вас</h2>
+                <p class="intro">Для вас Linum лишиться тим самим чатом. Ви так само пишете, Архітектор розставляє предмети, художник малює. Зміниться те, хто думає між вашим повідомленням і картинкою.</p>
+                <div class="flow">
+                    <div class="flow-step"><h3>Ви пишете</h3><p>Будь-якою мовою, звичайними словами.</p></div>
+                    <div class="flow-step now"><h3>Linum Intelligence</h3><p>Розуміє прохання і вирішує, що зробити.</p></div>
+                    <div class="flow-step"><h3>Архітектор</h3><p>Складає макет сцени.</p></div>
+                    <div class="flow-step"><h3>Художник</h3><p>Fornax, Gaia чи Cygnus малює.</p></div>
+                </div>
+            </section>
+
+            <a class="next-page" href="biocore.html">
+                <div><span>Далі</span><b>Linum BioCore</b></div>
+                <span>Linum на живих нейронах -></span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-foot">
+        <div class="wrap">
+            <div>
+                <div class="brand-line"><img src="images/linum-icon.jpg" alt="">Linum</div>
+                <p>Локальна ШІ-студія з чат-асистентом. Версія 2.0.1. Код за ліцензією MIT.</p>
+            </div>
+            <div><h4>Linum</h4><ul><li><a href="features.html">Можливості</a></li><li><a href="models.html">Моделі</a></li><li><a href="roadmap.html">Розвиток</a></li><li><a href="download.html">Завантажити</a></li></ul></div>
+            <div><h4>Майбутнє</h4><ul><li><a href="intelligence.html">Linum Intelligence</a></li><li><a href="biocore.html">Linum BioCore</a></li></ul></div>
+            <div><h4>Посилання</h4><ul><li><a href="https://github.com/Glib165/Linum">GitHub</a></li><li><a href="https://github.com/Glib165/Linum/releases/latest">Релізи</a></li><li><a href="https://huggingface.co/Glib165/Linum">Hugging Face</a></li></ul></div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+</body>
+</html>

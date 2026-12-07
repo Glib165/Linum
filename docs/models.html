@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Моделі Linum</title>
+    <meta name="description" content="Художні моделі Linum Fornax, Gaia і Cygnus, мозок Gaia, рівні міркувань і допоміжні моделі з ліцензіями.">
+    <meta property="og:image" content="images/social-preview.png">
+    <link rel="icon" href="images/linum-icon.jpg">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body data-field="dust">
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <nav class="site-nav">
+        <a class="logo" href="index.html"><img src="images/linum-icon.jpg" alt="">Linum</a>
+        <div class="links">
+            <a href="index.html">Головна</a>
+            <a href="features.html">Можливості</a>
+            <a href="models.html" aria-current="page">Моделі</a>
+            <a href="intelligence.html">Intelligence</a>
+            <a href="biocore.html">BioCore</a>
+            <a href="roadmap.html">Розвиток</a>
+        </div>
+        <a class="cta" href="download.html">Завантажити</a>
+    </nav>
+
+    <main class="page">
+        <div class="wrap">
+            <header class="hero">
+                <span class="status">Усі моделі працюють на вашій відеокарті</span>
+                <h1>Три художники і <em>один</em> мозок</h1>
+                <p class="lead">Мозок Gaia розуміє, чого ви хочете. Художники Fornax, Gaia і Cygnus малюють. Невеликі помічники знаходять предмети, перекладають і збільшують фото. Жодна модель не працює в хмарі.</p>
+            </header>
+
+            <section class="section reveal">
+                <span class="label">Художники</span>
+                <h2>Виберіть, як швидко і як реалістично</h2>
+                <p class="intro">Моделі по-різному навантажують відеокарту. Для простих картинок беріть Fornax, для складних і фотореалістичних — Cygnus. Gaia — модель на кожен день.</p>
+                <div class="grid">
+                    <article class="tile">
+                        <span class="tag">Швидка</span>
+                        <h3>Fornax 1.0</h3>
+                        <p>Близько 7 секунд на картинку. Всього 6 кроків завдяки LCM-LoRA.</p>
+                        <ul><li>Основа: DreamShaper 8</li><li>Прискорення: LCM-LoRA</li><li>Для ескізів і швидких ідей</li></ul>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">На кожен день</span>
+                        <h3>Gaia 3.7</h3>
+                        <p>Збалансована і сильна. Стоїть за замовчуванням. 25 кроків.</p>
+                        <ul><li>Основа: DreamShaper 8</li><li>Художні стилі й ілюстрації</li><li>Найкращий баланс</li></ul>
+                    </article>
+                    <article class="tile">
+                        <span class="tag">Фотореалізм</span>
+                        <h3>Cygnus 2.0</h3>
+                        <p>Найреалістичніша. 30 кроків і окремий декодер кольорів.</p>
+                        <ul><li>Основа: Realistic Vision V6</li><li>Декодер: sd-vae-ft-mse</li><li>Портрети, фото, природа</li></ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <div class="stats">
+                    <div class="stat"><b>~7 с</b><span>картинка з Fornax</span></div>
+                    <div class="stat"><b>6 / 25 / 30</b><span>кроків у Fornax, Gaia, Cygnus</span></div>
+                    <div class="stat"><b>768</b><span>пікселів, найбільша сторона</span></div>
+                    <div class="stat"><b>6 ГБ</b><span>відеопам'яті досить</span></div>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Мозок</span>
+                <h2>Gaia: розмова, рішення, Критик, Вчитель</h2>
+                <p class="intro">Мовна модель, яка говорить з вами, вирішує, що робити, пише опис для художника і перевіряє готову картинку. Зараз Gaia 3.7 зібрана на основі Gemma 4 (26 мільярдів параметрів) і працює через Ollama. На зміну їй готується наша власна модель, <a href="intelligence.html" style="color:var(--accent)">Linum Intelligence</a>.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Рівень</th><th>Модель</th><th>Обдумує</th><th>Перевіряє картинку</th><th>Коли брати</th></tr></thead>
+                        <tbody>
+                            <tr><td>Низький</td><td>Gemma 4 E4B</td><td>ні</td><td>ні</td><td>Слабкий комп'ютер, швидкі відповіді</td></tr>
+                            <tr><td>Середній</td><td>Gaia 3.7</td><td>ні</td><td>так</td><td>За замовчуванням</td></tr>
+                            <tr><td>Високий</td><td>Gaia 3.7</td><td>так</td><td>ні</td><td>Складні прохання</td></tr>
+                            <tr><td>Ультра</td><td>Gaia 3.7</td><td>так</td><td>так</td><td>Найточніше, але найдовше</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Помічники</span>
+                <h2>Маленькі моделі для точної роботи</h2>
+                <p class="intro">Вони невеликі й переважно працюють на процесорі, щоб не забирати відеопам'ять у художника.</p>
+                <div class="grid">
+                    <article class="tile"><span class="tag">Пошук</span><h3>CLIPSeg</h3><p>Знаходить предмет на фото за назвою, коли рамки від Gaia немає.</p></article>
+                    <article class="tile"><span class="tag">Контур</span><h3>SAM ViT-B</h3><p>Обводить точний контур предмета: від Meta, Segment Anything.</p></article>
+                    <article class="tile"><span class="tag">Збільшення</span><h3>Real-ESRGAN</h3><p>Збільшує фото і дорисовує деталі, шматками, щоб вмістилося в 6 ГБ.</p></article>
+                    <article class="tile"><span class="tag">Переклад</span><h3>opus-mt</h3><p>Перекладає запити з української й російської, коли Gaia не запущена.</p></article>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Ліцензії</span>
+                <h2>Чесно про те, чиє що</h2>
+                <p class="intro">Код Linum відкритий за ліцензією MIT. Моделі створили інші люди, і в них свої ліцензії. Створені картинки можна вільно використовувати, зокрема комерційно, але перед цим прочитайте ліцензію на сторінці моделі.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Модель</th><th>Що робить у Linum</th><th>Ліцензія</th></tr></thead>
+                        <tbody>
+                            <tr><td><a href="https://huggingface.co/Lykon/DreamShaper">DreamShaper 8</a></td><td>Художник Gaia, а з LCM-LoRA — Fornax</td><td>CreativeML Open RAIL-M</td></tr>
+                            <tr><td><a href="https://huggingface.co/SG161222/Realistic_Vision_V6.0_B1_noVAE">Realistic Vision V6.0</a></td><td>Художник Cygnus</td><td>CreativeML Open RAIL-M</td></tr>
+                            <tr><td><a href="https://huggingface.co/latent-consistency/lcm-lora-sdv1-5">LCM-LoRA SD 1.5</a></td><td>Прискорює Fornax до 6 кроків</td><td>OpenRAIL++</td></tr>
+                            <tr><td><a href="https://huggingface.co/stabilityai/sd-vae-ft-mse">sd-vae-ft-mse</a></td><td>Декодер кольорів для Cygnus</td><td>MIT</td></tr>
+                            <tr><td><a href="https://ollama.com/library/gemma4">Gemma 4</a> (26B, E4B)</td><td>Мозок Gaia: розмова, рішення, Критик, Вчитель</td><td>Apache 2.0</td></tr>
+                            <tr><td><a href="https://huggingface.co/CIDAS/clipseg-rd64-refined">CLIPSeg</a></td><td>Шукає предмет за назвою</td><td>Apache 2.0</td></tr>
+                            <tr><td><a href="https://huggingface.co/facebook/sam-vit-base">SAM ViT-B</a></td><td>Точно обводить контур</td><td>Apache 2.0</td></tr>
+                            <tr><td><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN x4plus</a></td><td>Збільшення фото</td><td>BSD 3-Clause</td></tr>
+                            <tr><td><a href="https://huggingface.co/Helsinki-NLP/opus-mt-uk-en">opus-mt uk-en, ru-en</a></td><td>Переклад запитів</td><td>Apache 2.0, CC BY 4.0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <a class="next-page" href="intelligence.html">
+                <div><span>Далі</span><b>Linum Intelligence</b></div>
+                <span>Наш власний ШІ -></span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-foot">
+        <div class="wrap">
+            <div>
+                <div class="brand-line"><img src="images/linum-icon.jpg" alt="">Linum</div>
+                <p>Локальна ШІ-студія з чат-асистентом. Версія 2.0.1. Код за ліцензією MIT.</p>
+            </div>
+            <div><h4>Linum</h4><ul><li><a href="features.html">Можливості</a></li><li><a href="models.html">Моделі</a></li><li><a href="roadmap.html">Розвиток</a></li><li><a href="download.html">Завантажити</a></li></ul></div>
+            <div><h4>Майбутнє</h4><ul><li><a href="intelligence.html">Linum Intelligence</a></li><li><a href="biocore.html">Linum BioCore</a></li></ul></div>
+            <div><h4>Посилання</h4><ul><li><a href="https://github.com/Glib165/Linum">GitHub</a></li><li><a href="https://github.com/Glib165/Linum/releases/latest">Релізи</a></li><li><a href="https://huggingface.co/Glib165/Linum">Hugging Face</a></li></ul></div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Завантажити Linum</title>
+    <meta name="description" content="Завантажте Linum 2.0.1 для Windows (повна версія, 36 ГБ) або macOS. Вимоги, встановлення і відповіді на питання.">
+    <meta property="og:image" content="images/social-preview.png">
+    <link rel="icon" href="images/linum-icon.jpg">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body data-field="dust">
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <nav class="site-nav">
+        <a class="logo" href="index.html"><img src="images/linum-icon.jpg" alt="">Linum</a>
+        <div class="links">
+            <a href="index.html">Головна</a>
+            <a href="features.html">Можливості</a>
+            <a href="models.html">Моделі</a>
+            <a href="intelligence.html">Intelligence</a>
+            <a href="biocore.html">BioCore</a>
+            <a href="roadmap.html">Розвиток</a>
+        </div>
+        <a class="cta" href="download.html" aria-current="page">Завантажити</a>
+    </nav>
+
+    <main class="page">
+        <div class="wrap">
+            <header class="hero">
+                <span class="status">Linum 2.0.1 · безкоштовно</span>
+                <h1>Завантажте <em>Linum</em></h1>
+                <p class="lead">Без акаунтів, без підписок і без хмари. Після встановлення інтернет більше не потрібен.</p>
+            </header>
+
+            <section class="reveal">
+                <div class="downloads">
+                    <div class="dl">
+                        <span class="size">Windows · повна версія · 36 ГБ</span>
+                        <h3>Усе вже всередині</h3>
+                        <p>Python, Ollama, Gaia і всі моделі. Нічого не треба встановлювати окремо.</p>
+                        <ol>
+                            <li>Завантажте архів і розпакуйте його.</li>
+                            <li>У папці Linum двічі клацніть ярлик Linum.</li>
+                            <li>Готово. Ярлик з'явиться і на стільниці, і в меню «Пуск».</li>
+                        </ol>
+                        <a class="btn" href="https://huggingface.co/Glib165/Linum/resolve/main/Linum-full.zip?download=true">Завантажити для Windows</a>
+                    </div>
+                    <div class="dl">
+                        <span class="size">macOS · встановлювач · 1 МБ</span>
+                        <h3>Mac з чипом Apple</h3>
+                        <p>Експериментальна версія. Встановлювач сам завантажить Python, Ollama і моделі, близько 30 ГБ.</p>
+                        <ol>
+                            <li>Завантажте Linum з останнього релізу і розпакуйте.</li>
+                            <li>Двічі клацніть install.command. Якщо macOS не дає: права кнопка, «Відкрити».</li>
+                            <li>Запускайте Linum з «Програм», Launchpad чи Spotlight.</li>
+                        </ol>
+                        <a class="btn" href="https://github.com/Glib165/Linum/releases/latest">Завантажити для macOS</a>
+                    </div>
+                </div>
+                <p class="note" style="margin-top:20px">Є і мала версія для Windows (1 МБ) на <a href="https://github.com/Glib165/Linum/releases/latest" style="color:var(--accent)">GitHub</a>: запустіть install.bat, і він сам завантажить усе потрібне. Якщо завантаження обірвалося, запустіть ще раз: воно продовжить з місця зупинки.</p>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Вимоги</span>
+                <h2>Що потрібно комп'ютеру</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th></th><th>Windows</th><th>macOS</th></tr></thead>
+                        <tbody>
+                            <tr><td>Система</td><td>Windows 10 або 11</td><td>Apple M1, M2, M3, M4 і новіші</td></tr>
+                            <tr><td>Відеокарта</td><td>NVIDIA від 6 ГБ відеопам'яті</td><td>Вбудована в чип Apple</td></tr>
+                            <tr><td>Пам'ять</td><td>32 ГБ рекомендовано</td><td>32 ГБ; з 16 ГБ рівень «Низький»</td></tr>
+                            <tr><td>Диск</td><td>Близько 36 ГБ</td><td>Близько 35 ГБ</td></tr>
+                            <tr><td>Інтернет</td><td>Лише для завантаження</td><td>Лише під час встановлення</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="label">Питання</span>
+                <h2>Часті питання</h2>
+                <div class="faq">
+                    <details>
+                        <summary>Linum справді безкоштовний?</summary>
+                        <p>Так. Без підписок, без акаунтів і без прихованих платежів. Код відкритий за ліцензією MIT.</p>
+                    </details>
+                    <details>
+                        <summary>Чому повна версія важить 36 ГБ?</summary>
+                        <p>Усередині все для роботи без інтернету: мовна модель на 26 мільярдів параметрів (близько 18 ГБ), менша модель для рівня «Низький», художні моделі, Python і бібліотеки. Мала версія важить 1 МБ, але завантажує те саме під час встановлення.</p>
+                    </details>
+                    <details>
+                        <summary>Чим відрізняються рівні міркувань?</summary>
+                        <p>«Низький» працює на меншій мовній моделі і відповідає найшвидше. «Середній» бере основну модель, а Критик перевіряє готову картинку. «Високий» спершу обдумує запит. «Ультра» і обдумує, і перевіряє: найточніше, але найдовше.</p>
+                    </details>
+                    <details>
+                        <summary>Чому перша відповідь довша за наступні?</summary>
+                        <p>Linum завантажує моделі у відеокарту лише тоді, коли вони потрібні, і прибирає їх, коли ними довго не користуються. Перший запит чекає на завантаження, а наступні йдуть одразу.</p>
+                    </details>
+                    <details>
+                        <summary>А якщо в мене слабкий комп'ютер?</summary>
+                        <p>Потрібна відеокарта NVIDIA від 6 ГБ. Якщо Linum думає повільно, виберіть рівень міркувань «Низький» і модель Fornax.</p>
+                    </details>
+                    <details>
+                        <summary>Як оновитися до нової версії?</summary>
+                        <p>Linum сам перевіряє, чи вийшла нова версія, і пропонує оновитися одним натисканням. Моделі, чати, налаштування і пам'ять лишаються на місці.</p>
+                    </details>
+                    <details>
+                        <summary>Чи бачить хтось мої чати й фото?</summary>
+                        <p>Ні. Чати, фото і те, що Linum про вас пам'ятає, зберігаються і обробляються лише на вашому комп'ютері й нікуди не відправляються.</p>
+                    </details>
+                    <details>
+                        <summary>Коли вийде Linum Intelligence?</summary>
+                        <p>Коли наша власна модель досягне 1 000 000 параметрів. Тоді ми випустимо її першу версію. <a href="intelligence.html" style="color:var(--accent)">Детальніше про Linum Intelligence</a></p>
+                    </details>
+                    <details>
+                        <summary>Щось пішло не так. Де шукати помилку?</summary>
+                        <p>Якщо Linum запущений ярликом і щось зламалося, помилка записується у файл logs/linum.log у папці Linum. З ним можна звернутися на GitHub.</p>
+                    </details>
+                </div>
+            </section>
+
+            <a class="next-page" href="features.html">
+                <div><span>Ще не вирішили?</span><b>Подивіться, що вміє Linum</b></div>
+                <span>Можливості -></span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-foot">
+        <div class="wrap">
+            <div>
+                <div class="brand-line"><img src="images/linum-icon.jpg" alt="">Linum</div>
+                <p>Локальна ШІ-студія з чат-асистентом. Версія 2.0.1. Код за ліцензією MIT.</p>
+            </div>
+            <div><h4>Linum</h4><ul><li><a href="features.html">Можливості</a></li><li><a href="models.html">Моделі</a></li><li><a href="roadmap.html">Розвиток</a></li><li><a href="download.html">Завантажити</a></li></ul></div>
+            <div><h4>Майбутнє</h4><ul><li><a href="intelligence.html">Linum Intelligence</a></li><li><a href="biocore.html">Linum BioCore</a></li></ul></div>
+            <div><h4>Посилання</h4><ul><li><a href="https://github.com/Glib165/Linum">GitHub</a></li><li><a href="https://github.com/Glib165/Linum/releases/latest">Релізи</a></li><li><a href="https://huggingface.co/Glib165/Linum">Hugging Face</a></li></ul></div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+</body>
+</html>

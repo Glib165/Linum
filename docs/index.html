@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Linum — ШІ-студія на вашому комп'ютері</title>
-    <meta name="description" content="Linum: безкоштовний локальний генератор зображень у вигляді чат-бота. Усе працює на вашому комп'ютері, без хмари й акаунтів.">
+    <meta name="description" content="Linum: безкоштовна локальна ШІ-студія у вигляді чату. Linum Studio вже доступна, Linum Intelligence у розробці, Linum BioCore — ідея майбутнього.">
+    <meta property="og:title" content="Linum — ШІ-студія на вашому комп'ютері">
+    <meta property="og:image" content="images/social-preview.png">
     <link rel="icon" href="images/linum-icon.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -22,6 +24,15 @@
             </div>
         </header>
 
+        <nav class="topnav" aria-label="Розділи сайту">
+            <a href="features.html">Можливості</a>
+            <a href="models.html">Моделі</a>
+            <a href="intelligence.html">Intelligence</a>
+            <a href="biocore.html">BioCore</a>
+            <a href="roadmap.html">Розвиток</a>
+            <a href="download.html">Завантажити</a>
+        </nav>
+
         <div class="counter" title="Версія">2.0.1</div>
 
         <!-- Кнопки-фільтри: показують лише картки з потрібною міткою -->
@@ -34,6 +45,7 @@
             <button class="chip" data-tag="learn">Навчання</button>
             <button class="chip" data-tag="memory">Пам'ять</button>
             <button class="chip" data-tag="offline">Офлайн</button>
+            <button class="chip" data-tag="future">Майбутнє</button>
         </nav>
 
         <!-- Картки можливостей. data-tags: до яких кнопок-фільтрів картка належить -->
@@ -80,9 +92,37 @@
                 </div>
                 <p>Робить зображення вдвічі більшим і чіткішим.</p>
             </article>
+            <article class="card" data-tags="draw">
+                <div class="meta">
+                    <span>07 / Архітектор<br>сцени</span>
+                    <span>Нове в 2.0<br>макет до малювання</span>
+                </div>
+                <p>Спершу розставляє предмети рамками, потім художник малює. «Кіт ліворуч, собака праворуч» виходить саме так.</p>
+            </article>
+            <article class="card" data-tags="offline">
+                <div class="meta">
+                    <span>08 / Безпечний<br>фільтр</span>
+                    <span>Нове в 2.0.1<br>не вимикається</span>
+                </div>
+                <p>Перевіряє кожен запит перед малюванням. Заборонене не малює і пояснює чому.</p>
+            </article>
+            <article class="card" data-tags="future">
+                <div class="meta">
+                    <span>09 / Linum<br>Intelligence</span>
+                    <span>У розробці<br>власний ШІ</span>
+                </div>
+                <p>Наш власний мозок замість Gemma. Перший випуск на 1 000 000 параметрів. <a href="intelligence.html">Детальніше</a></p>
+            </article>
+            <article class="card" data-tags="future">
+                <div class="meta">
+                    <span>10 / Linum<br>BioCore</span>
+                    <span>Ідея<br>живі нейрони</span>
+                </div>
+                <p>Linum, що думає на справжніх людських нейронах, вирощених у лабораторії. <a href="biocore.html">Детальніше</a></p>
+            </article>
             <article class="card" data-tags="draw offline">
                 <div class="meta">
-                    <span>07 / Ще<br>більше</span>
+                    <span>11 / Ще<br>більше</span>
                     <span>Стилі / мови<br>офлайн</span>
                 </div>
                 <p>Власні стилі, три мови інтерфейсу, кнопка зупинки та повністю офлайн-режим.</p>
@@ -106,6 +146,14 @@
             </div>
 
             <div class="block">
+                <h2>[майбутнє]</h2>
+                <ul class="models">
+                    <li><a href="intelligence.html">Linum Intelligence</a><span>у розробці</span></li>
+                    <li><a href="biocore.html">Linum BioCore</a><span>ідея</span></li>
+                </ul>
+            </div>
+
+            <div class="block">
                 <h2>[встановлення]</h2>
                 <ol>
                     <li>Завантажте Linum і розпакуйте архів.</li>
@@ -123,6 +171,7 @@
                 <p class="small">macOS з чипом Apple M1 і новіше</p>
                 <a class="download" href="https://github.com/Glib165/Linum/releases/latest">macOS: завантажити, 1 МБ -></a>
                 <p class="small">Моделі встановлювач завантажить сам, близько 30 ГБ</p>
+                <a class="link" href="download.html">Вимоги і питання -></a>
                 <a class="link" href="https://github.com/Glib165/Linum">GitHub -> Glib165/Linum</a>
             </div>
         </aside>
@@ -132,6 +181,30 @@
 
     <!-- Друга частина сторінки: з'являється над структурою з частинок -->
     <main class="more" id="more">
+        <section class="part">
+            <h2>[екосистема linum]</h2>
+            <div class="products">
+                <a class="product" href="features.html">
+                    <span class="state"><b>Доступно</b> · версія 2.0.1</span>
+                    <h3>Linum Studio</h3>
+                    <p>ШІ-студія у вигляді чату. Розмова з Gaia, малювання трьома художниками, редагування фото словами, пам'ять і самонавчання. Усе на вашому комп'ютері.</p>
+                    <span class="go">Можливості</span>
+                </a>
+                <a class="product" href="intelligence.html">
+                    <span class="state"><b>У розробці</b> · ще не випущено</span>
+                    <h3>Linum Intelligence</h3>
+                    <p>Власний штучний інтелект Linum. Без Gemma: наші моделі, навчені з нуля. Перший випуск, коли модель досягне 1 000 000 параметрів.</p>
+                    <span class="go">Детальніше</span>
+                </a>
+                <a class="product bio" href="biocore.html">
+                    <span class="state"><b>Ідея</b> · дослідження</span>
+                    <h3>Linum BioCore</h3>
+                    <p>Ідея Linum, що думає на справжніх людських нейронах, вирощених у лабораторії. Біологічне ядро для штучного інтелекту.</p>
+                    <span class="go">Детальніше</span>
+                </a>
+            </div>
+        </section>
+
         <section class="part">
             <h2>[як працює linum]</h2>
             <div class="steps">
@@ -147,6 +220,11 @@
                 </article>
                 <article class="step">
                     <span class="step-number">03</span>
+                    <h3>Архітектор розставляє</h3>
+                    <p>Складає макет сцени: де який предмет стоїть, ще до першого пікселя.</p>
+                </article>
+                <article class="step">
+                    <span class="step-number">04</span>
                     <h3>Художник малює</h3>
                     <p>Fornax, Gaia чи Cygnus створює зображення на вашій відеокарті, за секунди.</p>
                 </article>
@@ -181,6 +259,7 @@
                     <p class="does">Запам'ятовує і враховує у всіх наступних картинках</p>
                 </div>
             </div>
+            <a class="more-link" href="features.html">Усі можливості -></a>
         </section>
 
         <section class="part">
@@ -191,6 +270,7 @@
                 <div class="stat"><span class="stat-value">4</span><span class="stat-label">рівні міркувань</span></div>
                 <div class="stat"><span class="stat-value">4</span><span class="stat-label">варіанти за один запит</span></div>
                 <div class="stat"><span class="stat-value">0</span><span class="stat-label">фото, відправлених у хмару</span></div>
+                <div class="stat"><span class="stat-value">1 млн</span><span class="stat-label">параметрів: мета Linum Intelligence</span></div>
             </div>
         </section>
 
@@ -204,6 +284,7 @@
                 <article class="agent"><h3>Критик</h3><p>Дивиться на результат і знаходить, що вийшло не так.</p></article>
                 <article class="agent"><h3>Вчитель</h3><p>Робить з помилки урок, щоб вона не повторилася.</p></article>
             </div>
+            <a class="more-link" href="models.html">Моделі, що стоять за агентами -></a>
         </section>
 
         <section class="part">
@@ -267,7 +348,15 @@
 
         <footer class="site-footer">
             <a class="link back-top" href="#">Нагору, до завантаження</a>
-            <span>Linum 1.9 · код за ліцензією MIT · <a href="https://github.com/Glib165/Linum">GitHub</a></span>
+            <nav class="foot-links">
+                <a href="features.html">Можливості</a>
+                <a href="models.html">Моделі</a>
+                <a href="intelligence.html">Intelligence</a>
+                <a href="biocore.html">BioCore</a>
+                <a href="roadmap.html">Розвиток</a>
+                <a href="download.html">Завантажити</a>
+            </nav>
+            <span>Linum 2.0.1 · код за ліцензією MIT · <a href="https://github.com/Glib165/Linum">GitHub</a></span>
         </footer>
     </main>
 
