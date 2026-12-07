@@ -8,7 +8,7 @@ APP_NAME = "Linum"
 # Він увімкнений лише на комп'ютері, де є файл config/developer. Цього файлу немає в Git,
 # тож у звичайних користувачів режиму розробника немає, і в самій програмі його не ввімкнути.
 DEVELOPER = (Path(__file__).parent / "developer").exists()
-APP_VERSION = "2.0.1"
+APP_VERSION = "3.0"
 IMAGE_WIDTH = 512
 IMAGE_HEIGHT = 512
 OUTPUTS_DIR = "outputs/generated"
@@ -20,9 +20,9 @@ UPLOAD_MAX_SIZE = 2048
 # Моделі Linum. "version" - номер моделі, він показується поруч з назвою (Gaia 3.7).
 # Покращили модель - підніміть її номер.
 MODELS = {
-    "Fornax": {"version": "1.0", "steps": 6, "path": "models/checkpoints/dreamshaper_8.safetensors", "lora": "latent-consistency/lcm-lora-sdv1-5", "guidance": 1.5},
+    "Fornax": {"version": "3.7", "steps": 6, "path": "models/checkpoints/dreamshaper_8.safetensors", "lora": "latent-consistency/lcm-lora-sdv1-5", "guidance": 1.5},
     "Gaia": {"version": "3.7", "steps": 25, "path": "models/checkpoints/dreamshaper_8.safetensors"},
-    "Cygnus": {"version": "2.0", "steps": 30, "path": "models/checkpoints/realistic_vision_v6.safetensors", "vae": "stabilityai/sd-vae-ft-mse"},
+    "Cygnus": {"version": "3.7", "steps": 30, "path": "models/checkpoints/realistic_vision_v6.safetensors", "vae": "stabilityai/sd-vae-ft-mse"},
 }
 
 DEFAULT_MODEL = "Gaia"

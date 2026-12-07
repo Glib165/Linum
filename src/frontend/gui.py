@@ -2276,7 +2276,7 @@ class LinumApp(ctk.CTk):
         self._set_busy(True, generating=True)
         settings = self.reasoning()
         job = self.job_id
-        # Мозок відповідає від імені обраної моделі (Cygnus 2.0, Fornax 1.0...)
+        # Мозок відповідає від імені обраної моделі (Cygnus 3.7, Fornax 3.7...)
         model_name = self.model_title(self.selected_model or DEFAULT_MODEL)
         profile = self.profile_text()
         self.set_status(t("linum_reasoning") if settings["think"] else t("linum_thinking"))
