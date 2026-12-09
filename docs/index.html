@@ -265,16 +265,26 @@
             </div>
         </section>
 
+        <!-- Linum BioCore: на всю ширину екрана, фон з нейронами малює neurons.js -->
+        <section class="biocore" aria-label="Linum BioCore">
+            <canvas id="neurons"></canvas>
+            <div class="biocore-text">
+                <span class="biocore-tag">[у розробці]</span>
+                <h2 class="biocore-title">Linum <span>BioCore</span></h2>
+                <p class="biocore-sub">Експериментальна технологія Linum</p>
+            </div>
+        </section>
+
         <footer class="site-footer">
             <a class="link back-top" href="#">Нагору, до завантаження</a>
             <span>Linum 2.0.1 · код за ліцензією MIT · <a href="https://github.com/Glib165/Linum">GitHub</a></span>
-            <span>Linum BioCore</span>
         </footer>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
     <script src="linum-mask.js"></script>
     <script src="particles.js"></script>
+    <script src="neurons.js"></script>
     <script>
         // Кнопки-фільтри: ховаємо картки, у яких немає вибраної мітки
         const chips = document.querySelectorAll(".chip");
