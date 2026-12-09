@@ -365,8 +365,8 @@ a {
     max-width: 680px;
 }
 
-/* Linum BioCore: на всю ширину екрана, власний фон з нейронами.
-   Верх і низ згасають, щоб перехід від хмари частинок був плавним. */
+/* Linum BioCore: на всю ширину екрана, власний непрозорий фон з нейронами.
+   Хмара частинок позаду не просвічує; верх і низ плавно переходять у чорне тло сторінки. */
 .biocore {
     position: relative;
     width: 100vw;
@@ -377,10 +377,36 @@ a {
     align-items: center;
     justify-content: center;
     text-align: center;
-    overflow: hidden;
-    background: radial-gradient(ellipse at 50% 50%, #08192a 0%, #040c15 55%, #020509 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+    background:
+        linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, #000 100%),
+        radial-gradient(ellipse at 50% 50%, #08192a 0%, #040c15 55%, #020509 100%);
+}
+
+/* Над секцією хмара частинок поступово гасне в чорне, без різкої межі */
+.biocore::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 20vh;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000);
+    pointer-events: none;
+}
+
+@media (max-width: 760px) {
+    .biocore::before {
+        height: 10vh;
+    }
+}
+
+/* Затемнення країв поверх нейронів: мережа теж плавно зникає вгорі і внизу */
+.biocore::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, #000 100%);
+    pointer-events: none;
 }
 
 .biocore canvas {
