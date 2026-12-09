@@ -1,6 +1,7 @@
-// Фон секції Linum BioCore: мережа нейронів, по якій біжать імпульси.
-// Нейрон спалахує, коли до нього доходить імпульс, і передає його далі по зв'язках.
-// Курсор миші теж збуджує нейрони поруч. Без бібліотек, лише полотно (canvas).
+// Фон секції Linum BioCore: об'ємна куля з нервових волокон, як на знімках зв'язків мозку.
+// Волокна йдуть дугами крізь середину кулі, куля повільно обертається, а по волокнах
+// біжать світні імпульси. Ближчі волокна яскравіші й блакитніші, дальні темно-сині.
+// Миша трохи нахиляє кулю. Без бібліотек, лише полотно (canvas).
 (function () {
     "use strict";
 
@@ -10,13 +11,15 @@
     var ctx = canvas.getContext("2d");
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    var ACCENT = "90, 169, 218";
-    var width = 0, height = 0, ratio = 1;
-    var nodes = [], edges = [], pulses = [];
-    var staticLayer = document.createElement("canvas");
-    var glowSprite = makeGlow();
-    var mouse = { x: -999, y: -999 };
-    var running = false, last = 0, nextSpark = 0;
+    var width = 0, height = 0, ratio = 1, radius = 0;
+    var fibers = [], pulses = [];
+    var glow = makeGlow();
+    var turn = 0, tiltBase = 0.32;
+    var aimX = 0, aimY = 0, leanX = 0, leanY = 0;
+    var running = false, last = 0;
+    var POINTS = 40;   // скільки точок на одному волокні
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
 
     // Мʼякий круг світла: малюється один раз і потім лише масштабується
     function makeGlow() {
@@ -24,187 +27,160 @@
         sprite.width = sprite.height = size;
         var g = sprite.getContext("2d");
         var grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-        grad.addColorStop(0, "rgba(" + ACCENT + ", 1)");
-        grad.addColorStop(0.35, "rgba(" + ACCENT + ", 0.35)");
-        grad.addColorStop(1, "rgba(" + ACCENT + ", 0)");
+        grad.addColorStop(0, "rgba(200, 235, 255, 1)");
+        grad.addColorStop(0.3, "rgba(90, 160, 255, 0.45)");
+        grad.addColorStop(1, "rgba(40, 90, 255, 0)");
         g.fillStyle = grad;
         g.fillRect(0, 0, size, size);
         return sprite;
     }
 
-    function rand(a, b) { return a + Math.random() * (b - a); }
+    // Пропорції кулі: трохи сплюснута, як мозок
+    var SHAPE = [1.15, 0.82, 0.95];
 
-    // Нейрони розкидані так, щоб не лягати один на одного
-    function placeNodes() {
-        nodes = [];
-        var count = Math.max(14, Math.min(42, Math.round(width * height / 36000)));
-        var minGap = Math.sqrt(width * height / count) * 0.62;
-        var tries = 0;
-        while (nodes.length < count && tries < count * 60) {
-            tries++;
-            var x = rand(width * 0.03, width * 0.97), y = rand(height * 0.06, height * 0.94);
-            var free = true;
-            for (var i = 0; i < nodes.length; i++) {
-                if (Math.hypot(nodes[i].x - x, nodes[i].y - y) < minGap) { free = false; break; }
-            }
-            if (free) nodes.push({ x: x, y: y, r: rand(3, 5.5), glow: 0, rest: 0, links: [] });
+    // Випадкова точка на одиничній сфері
+    function onSphere() {
+        var u = rand(-1, 1), angle = rand(0, Math.PI * 2), r = Math.sqrt(1 - u * u);
+        return [r * Math.cos(angle), u, r * Math.sin(angle)];
+    }
+
+    // Друга точка на сфері на відстані angle від першої (уздовж великого кола)
+    function along(a, angle) {
+        var t = onSphere();
+        var dot = t[0] * a[0] + t[1] * a[1] + t[2] * a[2];
+        t = [t[0] - a[0] * dot, t[1] - a[1] * dot, t[2] - a[2] * dot];   // напрям по дотичній
+        var len = Math.hypot(t[0], t[1], t[2]) || 1;
+        var c = Math.cos(angle), s = Math.sin(angle);
+        return [a[0] * c + t[0] / len * s, a[1] * c + t[1] / len * s, a[2] * c + t[2] / len * s];
+    }
+
+    function shaped(p, k, noise) {
+        return [
+            (p[0] * k + rand(-noise, noise)) * SHAPE[0],
+            (p[1] * k + rand(-noise, noise)) * SHAPE[1],
+            (p[2] * k + rand(-noise, noise)) * SHAPE[2]
+        ];
+    }
+
+    // Волокно: крива Безьє між двома точками поверхні.
+    // Більшість волокон - дуги вздовж поверхні (з них складається світна оболонка),
+    // решта - глибокі дуги крізь середину кулі.
+    function makeFiber() {
+        var deep = Math.random() < 0.22;
+        var a0 = onSphere();
+        var b0 = deep ? onSphere() : along(a0, rand(0.5, 1.7));
+        var k = deep ? rand(0.1, 0.4) : rand(0.62, 0.88);
+        var a = shaped(a0, 1, 0), b = shaped(b0, 1, 0);
+        var c1 = shaped(a0, k, 0.06), c2 = shaped(b0, k, 0.06);
+        var pts = [];
+        for (var i = 0; i <= POINTS; i++) {
+            var t = i / POINTS, u = 1 - t;
+            var k0 = u * u * u, k1 = 3 * u * u * t, k2 = 3 * u * t * t, k3 = t * t * t;
+            pts.push([
+                k0 * a[0] + k1 * c1[0] + k2 * c2[0] + k3 * b[0],
+                k0 * a[1] + k1 * c1[1] + k2 * c2[1] + k3 * b[1],
+                k0 * a[2] + k1 * c1[2] + k2 * c2[2] + k3 * b[2]
+            ]);
         }
+        return { pts: pts, tint: Math.random(), thick: rand(0.6, 1.5), screen: [] };
     }
 
-    // Кожен нейрон тягнеться до трьох найближчих сусідів вигнутим відростком
-    function linkNodes() {
-        edges = [];
-        var seen = {};
-        nodes.forEach(function (a, i) {
-            var order = nodes.map(function (b, j) {
-                return { j: j, d: Math.hypot(a.x - b.x, a.y - b.y) };
-            }).filter(function (o) { return o.j !== i; }).sort(function (p, q) { return p.d - q.d; });
-            for (var k = 0; k < 3 && k < order.length; k++) {
-                var j = order[k].j, key = i < j ? i + "-" + j : j + "-" + i;
-                if (seen[key]) continue;
-                seen[key] = true;
-                var b = nodes[j], len = order[k].d, bend = rand(-0.22, 0.22) * len;
-                var edge = {
-                    a: i, b: j,
-                    cx: (a.x + b.x) / 2 - (b.y - a.y) / len * bend,
-                    cy: (a.y + b.y) / 2 + (b.x - a.x) / len * bend,
-                    len: len * 1.06
-                };
-                edges.push(edge);
-                a.links.push(edges.length - 1);
-                b.links.push(edges.length - 1);
-            }
-        });
+    function makePulse() {
+        return { fiber: Math.floor(Math.random() * fibers.length), t: Math.random(),
+                 dir: Math.random() < 0.5 ? 1 : -1, speed: rand(0.18, 0.42) };
     }
 
-    function point(edge, t) {
-        var a = nodes[edge.a], b = nodes[edge.b], u = 1 - t;
-        return {
-            x: u * u * a.x + 2 * u * t * edge.cx + t * t * b.x,
-            y: u * u * a.y + 2 * u * t * edge.cy + t * t * b.y
-        };
+    function build() {
+        var small = width < 700;
+        fibers = [];
+        for (var i = 0; i < (small ? 110 : 220); i++) fibers.push(makeFiber());
+        pulses = [];
+        for (var k = 0; k < (small ? 18 : 36); k++) pulses.push(makePulse());
     }
 
-    // Дендрити: гілки, що розходяться від тіла нейрона і двічі розгалужуються
-    function branch(g, x, y, angle, length, depth, widthLine) {
-        var x2 = x + Math.cos(angle) * length, y2 = y + Math.sin(angle) * length;
-        g.lineWidth = widthLine;
-        g.beginPath();
-        g.moveTo(x, y);
-        g.quadraticCurveTo((x + x2) / 2 + rand(-6, 6), (y + y2) / 2 + rand(-6, 6), x2, y2);
-        g.stroke();
-        if (depth > 0) {
-            branch(g, x2, y2, angle + rand(0.3, 0.8), length * 0.62, depth - 1, widthLine * 0.7);
-            branch(g, x2, y2, angle - rand(0.3, 0.8), length * 0.62, depth - 1, widthLine * 0.7);
-        }
-    }
-
-    // Нерухома частина (зв'язки, дендрити, тіла) малюється один раз на окреме полотно
-    function paintStatic() {
-        staticLayer.width = canvas.width;
-        staticLayer.height = canvas.height;
-        var g = staticLayer.getContext("2d");
-        g.scale(ratio, ratio);
-        g.lineCap = "round";
-
-        g.strokeStyle = "rgba(" + ACCENT + ", 0.22)";
-        g.lineWidth = 1.1;
-        edges.forEach(function (e) {
-            var a = nodes[e.a], b = nodes[e.b];
-            g.beginPath();
-            g.moveTo(a.x, a.y);
-            g.quadraticCurveTo(e.cx, e.cy, b.x, b.y);
-            g.stroke();
-        });
-
-        nodes.forEach(function (n) {
-            g.strokeStyle = "rgba(" + ACCENT + ", 0.30)";
-            var spokes = Math.round(rand(5, 8));
-            for (var s = 0; s < spokes; s++) {
-                branch(g, n.x, n.y, rand(0, Math.PI * 2), rand(22, 46), 2, 1.1);
-            }
-            g.fillStyle = "rgba(190, 225, 250, 0.9)";
-            g.beginPath();
-            g.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-            g.fill();
-        });
+    // Поворот кулі і перспектива: з тривимірної точки отримуємо точку на екрані і глибину
+    function project(p, cosY, sinY, cosX, sinX) {
+        var x = p[0] * cosY - p[2] * sinY;
+        var z = p[0] * sinY + p[2] * cosY;
+        var y = p[1] * cosX - z * sinX;
+        var depth = p[1] * sinX + z * cosX;
+        var scale = 3.2 / (3.2 + depth);
+        return [width / 2 + x * radius * scale, height / 2 + y * radius * scale, depth];
     }
 
     function resize() {
-        ratio = Math.min(window.devicePixelRatio || 1, 2);
+        ratio = Math.min(window.devicePixelRatio || 1, 1.5);
         width = section.clientWidth;
         height = section.clientHeight;
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
         canvas.style.width = width + "px";
         canvas.style.height = height + "px";
-        pulses = [];
-        placeNodes();
-        linkNodes();
-        paintStatic();
+        // На телефоні куля менша, щоб не обрізалась з боків (вона ширша, ніж висока)
+        radius = Math.min(width, height) * (width < 700 ? 0.36 : 0.4);
+        build();
         draw();
-    }
-
-    // Нейрон спалахує і з певною ймовірністю відправляє імпульс кожним зв'язком
-    function fire(index, from) {
-        var n = nodes[index];
-        if (n.rest > 0) return;
-        n.glow = 1;
-        n.rest = 0.9;
-        n.links.forEach(function (ei) {
-            var e = edges[ei];
-            var forward = e.a === index;
-            if ((forward ? e.b : e.a) === from) return;
-            if (Math.random() < 0.6) {
-                pulses.push({ edge: ei, t: forward ? 0 : 1, dir: forward ? 1 : -1, speed: rand(110, 170) });
-            }
-        });
-    }
-
-    function step(dt) {
-        nodes.forEach(function (n) {
-            n.glow = Math.max(0, n.glow - dt * 1.4);
-            n.rest = Math.max(0, n.rest - dt);
-            if (n.rest === 0 && Math.hypot(n.x - mouse.x, n.y - mouse.y) < 90) fire(nodes.indexOf(n), -1);
-        });
-
-        nextSpark -= dt;
-        if (nextSpark <= 0 && nodes.length) {
-            fire(Math.floor(Math.random() * nodes.length), -1);
-            nextSpark = rand(0.35, 1.0);
-        }
-
-        for (var i = pulses.length - 1; i >= 0; i--) {
-            var p = pulses[i], e = edges[p.edge];
-            p.t += p.dir * p.speed * dt / e.len;
-            if (p.t >= 1 || p.t <= 0) {
-                var target = p.dir > 0 ? e.b : e.a, source = p.dir > 0 ? e.a : e.b;
-                pulses.splice(i, 1);
-                fire(target, source);
-            }
-        }
-    }
-
-    function glowAt(x, y, radius, alpha) {
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(glowSprite, x - radius, y - radius, radius * 2, radius * 2);
     }
 
     function draw() {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(staticLayer, 0, 0);
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
         ctx.globalCompositeOperation = "lighter";
-        nodes.forEach(function (n) {
-            glowAt(n.x, n.y, 14 + n.glow * 34, 0.25 + n.glow * 0.75);
+        ctx.lineCap = "round";
+
+        // Тепле світіння в центрі кулі
+        ctx.globalAlpha = 0.22;
+        ctx.drawImage(glow, width / 2 - radius * 1.1, height / 2 - radius * 1.1, radius * 2.2, radius * 2.2);
+
+        var ay = turn + leanX, ax = tiltBase + leanY;
+        var cosY = Math.cos(ay), sinY = Math.sin(ay), cosX = Math.cos(ax), sinX = Math.sin(ax);
+
+        fibers.forEach(function (f) {
+            var sum = 0;
+            for (var i = 0; i <= POINTS; i++) {
+                var s = project(f.pts[i], cosY, sinY, cosX, sinX);
+                f.screen[i] = s;
+                sum += s[2];
+            }
+            // near: 1 для ближчих волокон, 0 для дальніх
+            var near = Math.max(0, Math.min(1, (1.2 - sum / (POINTS + 1)) / 2.4));
+            // Дальні волокна темно-сині, ближні блакитні, найближчі майже білі
+            var r = Math.round(35 + 150 * near * near + 40 * f.tint * near);
+            var g = Math.round(80 + 160 * near);
+            var b = 255;
+            ctx.globalAlpha = 0.1 + 0.6 * Math.pow(near, 1.6);
+            ctx.strokeStyle = "rgb(" + r + "," + g + "," + b + ")";
+            ctx.lineWidth = f.thick * (0.45 + 1.1 * near);
+            ctx.beginPath();
+            ctx.moveTo(f.screen[0][0], f.screen[0][1]);
+            for (var j = 1; j <= POINTS; j++) ctx.lineTo(f.screen[j][0], f.screen[j][1]);
+            ctx.stroke();
         });
+
+        // Імпульси: яскрава точка зі світінням, на ближчих волокнах більша
         pulses.forEach(function (p) {
-            var pos = point(edges[p.edge], p.t);
-            glowAt(pos.x, pos.y, 11, 1);
+            var f = fibers[p.fiber], pos = p.t * POINTS, i = Math.min(POINTS - 1, Math.floor(pos));
+            var a = f.screen[i], b = f.screen[i + 1], k = pos - i;
+            var x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, depth = a[2] + (b[2] - a[2]) * k;
+            var near = Math.max(0, Math.min(1, (1.2 - depth) / 2.4));
+            var size = 5 + 12 * near;
+            ctx.globalAlpha = 0.35 + 0.65 * near;
+            ctx.drawImage(glow, x - size, y - size, size * 2, size * 2);
         });
+
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = "source-over";
+    }
+
+    function step(dt) {
+        turn += dt * 0.12;
+        leanX += (aimX - leanX) * Math.min(1, dt * 2.5);
+        leanY += (aimY - leanY) * Math.min(1, dt * 2.5);
+        pulses.forEach(function (p, index) {
+            p.t += p.dir * p.speed * dt;
+            if (p.t > 1 || p.t < 0) pulses[index] = makePulse();
+        });
     }
 
     function frame(now) {
@@ -225,10 +201,10 @@
 
     section.addEventListener("mousemove", function (event) {
         var box = canvas.getBoundingClientRect();
-        mouse.x = event.clientX - box.left;
-        mouse.y = event.clientY - box.top;
+        aimX = ((event.clientX - box.left) / box.width - 0.5) * 0.6;
+        aimY = ((event.clientY - box.top) / box.height - 0.5) * 0.3;
     });
-    section.addEventListener("mouseleave", function () { mouse.x = mouse.y = -999; });
+    section.addEventListener("mouseleave", function () { aimX = aimY = 0; });
 
     // Анімація йде лише коли секцію видно: так сторінка не вантажить процесор даремно
     if ("IntersectionObserver" in window) {

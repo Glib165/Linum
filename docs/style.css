@@ -365,9 +365,10 @@ a {
     max-width: 680px;
 }
 
-/* Linum BioCore: на всю ширину екрана, власний непрозорий фон з нейронами.
+/* Linum BioCore: на всю ширину екрана, власний непрозорий фон з кулею нервових волокон.
    Хмара частинок позаду не просвічує; верх і низ плавно переходять у чорне тло сторінки. */
 .biocore {
+    --sans: "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
     position: relative;
     width: 100vw;
     left: 50%;
@@ -379,7 +380,8 @@ a {
     text-align: center;
     background:
         linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, #000 100%),
-        radial-gradient(ellipse at 50% 50%, #08192a 0%, #040c15 55%, #020509 100%);
+        radial-gradient(ellipse 60% 55% at 50% 50%, rgba(28, 64, 170, 0.38) 0%, rgba(8, 20, 60, 0.55) 40%, #000 78%),
+        #000;
 }
 
 /* Над секцією хмара частинок поступово гасне в чорне, без різкої межі */
@@ -400,7 +402,7 @@ a {
     }
 }
 
-/* Затемнення країв поверх нейронів: мережа теж плавно зникає вгорі і внизу */
+/* Затемнення країв поверх волокон: куля теж плавно зникає вгорі і внизу */
 .biocore::after {
     content: "";
     position: absolute;
@@ -423,8 +425,8 @@ a {
     padding: 0 24px;
     pointer-events: none;
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 1.2s ease, transform 1.2s ease;
+    transform: translateY(24px) scale(0.98);
+    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .biocore.in .biocore-text {
@@ -432,53 +434,60 @@ a {
     transform: none;
 }
 
-/* Темна пляма за написом: мережа не заважає читати */
+/* Легке затемнення за написом, щоб волокна не заважали читати */
 .biocore-text::before {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 130%;
-    height: 150%;
+    width: 120%;
+    height: 170%;
     transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at center, rgba(2, 8, 14, 0.82) 0%, rgba(2, 8, 14, 0.55) 45%, rgba(2, 8, 14, 0) 72%);
+    background: radial-gradient(ellipse at center, rgba(0, 4, 16, 0.6) 0%, rgba(0, 4, 16, 0.3) 45%, rgba(0, 4, 16, 0) 70%);
     z-index: -1;
 }
 
 .biocore-tag {
     display: inline-block;
-    margin-bottom: 22px;
-    padding: 6px 12px;
-    border: 1px solid rgba(90, 169, 218, 0.45);
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 0.18em;
+    margin-bottom: 30px;
+    padding: 7px 16px;
+    border: 1px solid rgba(120, 170, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(20, 40, 90, 0.25);
+    color: #9CC4FF;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    backdrop-filter: blur(4px);
 }
 
+/* Назва: чистий гротеск без великих літер, одним рядком, зі світлом */
 .more .biocore-title {
     margin: 0;
-    font-size: clamp(46px, 11.5vw, 160px);
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+    font-family: var(--sans);
+    font-size: clamp(44px, 9.2vw, 140px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: none;
     color: #fff;
     mix-blend-mode: normal;
-    text-shadow: 0 0 60px rgba(90, 169, 218, 0.28);
+    filter: drop-shadow(0 0 28px rgba(70, 130, 255, 0.45));
 }
 
 .more .biocore-title span {
-    display: block;
-    color: var(--accent);
-    text-shadow: 0 0 46px rgba(90, 169, 218, 0.75), 0 0 120px rgba(90, 169, 218, 0.35);
+    background: linear-gradient(100deg, #FFFFFF 0%, #BFE0FF 30%, #6FA8FF 65%, #4C6BFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .more .biocore-sub {
-    margin-top: 28px;
-    color: #9FB6C8;
-    font-size: 13px;
-    letter-spacing: 0.22em;
+    margin-top: 30px;
+    color: #8FAED6;
+    font-size: 12px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
 }
-
 .site-footer {
     display: flex;
     flex-wrap: wrap;
