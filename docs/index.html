@@ -7,7 +7,7 @@
     <meta name="description" content="Linum: безкоштовний локальний генератор зображень у вигляді чат-бота. Усе працює на вашому комп'ютері, без хмари й акаунтів.">
     <link rel="icon" href="images/linum-icon.jpg">
     <!-- ?v=... змінюємо після правок стилів: так браузер не бере стару копію з кешу -->
-    <link rel="stylesheet" href="style.css?v=2.0.1-3">
+    <link rel="stylesheet" href="style.css?v=2.0.1-4">
 </head>
 <body>
     <!-- Хмара частинок у формі іконки Linum. Малює її particles.js -->
@@ -266,13 +266,16 @@
             </div>
         </section>
 
-        <!-- Linum BioCore: на всю ширину екрана, фон з нейронами малює neurons.js -->
+        <!-- Linum BioCore: на всю ширину екрана, орбіти навколо ядра малює biocore.js -->
         <section class="biocore" aria-label="Linum BioCore">
-            <canvas id="neurons"></canvas>
-            <div class="biocore-text">
-                <span class="biocore-tag">[у розробці]</span>
-                <h2 class="biocore-title">Linum <span>BioCore</span></h2>
-                <p class="biocore-sub">Експериментальна технологія Linum</p>
+            <div class="biocore-label">Linum / Дослідження та інновації</div>
+            <div class="biocore-inner">
+                <canvas id="biocore-orb" class="biocore-orb"></canvas>
+                <h2 class="biocore-title">Linum BioCore</h2>
+                <p class="biocore-lead">Пошук нових основ інтелекту.</p>
+                <div class="biocore-line"></div>
+                <p class="biocore-desc">Експериментальна концепція іншого підходу до штучного інтелекту.</p>
+                <p class="biocore-meta">Стадія концепції · грудень 2026</p>
             </div>
         </section>
 
@@ -285,7 +288,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
     <script src="linum-mask.js"></script>
     <script src="particles.js"></script>
-    <script src="neurons.js?v=2.0.1-3"></script>
+    <script src="biocore.js?v=2.0.1-4"></script>
     <script>
         // Кнопки-фільтри: ховаємо картки, у яких немає вибраної мітки
         const chips = document.querySelectorAll(".chip");

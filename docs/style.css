@@ -365,23 +365,26 @@ a {
     max-width: 680px;
 }
 
-/* Linum BioCore: на всю ширину екрана, власний непрозорий фон з кулею нервових волокон.
+/* Linum BioCore: на всю ширину екрана, тепле чорне тло, орбіти навколо розпеченого ядра.
    Хмара частинок позаду не просвічує; верх і низ плавно переходять у чорне тло сторінки. */
 .biocore {
     --sans: "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --ember: #FF8A3D;
     position: relative;
     width: 100vw;
     left: 50%;
     margin: 0 0 10vh -50vw;
     min-height: 100vh;
+    padding: 14vh 24px 12vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+    text-transform: none;
     background:
         linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, #000 100%),
-        radial-gradient(ellipse 60% 55% at 50% 50%, rgba(28, 64, 170, 0.38) 0%, rgba(8, 20, 60, 0.55) 40%, #000 78%),
-        #000;
+        radial-gradient(ellipse 55% 45% at 50% 38%, rgba(120, 45, 10, 0.32) 0%, rgba(40, 14, 4, 0.5) 45%, #050302 80%),
+        #050302;
 }
 
 /* Над секцією хмара частинок поступово гасне в чорне, без різкої межі */
@@ -402,91 +405,81 @@ a {
     }
 }
 
-/* Затемнення країв поверх волокон: куля теж плавно зникає вгорі і внизу */
-.biocore::after {
-    content: "";
+/* Мітка розділу вгорі ліворуч */
+.biocore-label {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, #000 100%);
-    pointer-events: none;
+    top: 9vh;
+    left: 24px;
+    z-index: 2;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #A08C7C;
 }
 
-.biocore canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.biocore-text {
+.biocore-inner {
     position: relative;
-    z-index: 1;
-    padding: 0 24px;
-    pointer-events: none;
+    z-index: 2;
+    width: 100%;
+    max-width: 820px;
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: translateY(24px);
     transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.biocore.in .biocore-text {
+.biocore.in .biocore-inner {
     opacity: 1;
     transform: none;
 }
 
-/* Легке затемнення за написом, щоб волокна не заважали читати */
-.biocore-text::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 120%;
-    height: 170%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at center, rgba(0, 4, 16, 0.6) 0%, rgba(0, 4, 16, 0.3) 45%, rgba(0, 4, 16, 0) 70%);
-    z-index: -1;
+/* Полотно з орбітами: квадрат, розмір під екран */
+.biocore-orb {
+    display: block;
+    width: min(62vh, 92vw);
+    height: min(62vh, 92vw);
+    margin: 0 auto 1vh;
 }
 
-.biocore-tag {
-    display: inline-block;
-    margin-bottom: 30px;
-    padding: 7px 16px;
-    border: 1px solid rgba(120, 170, 255, 0.35);
-    border-radius: 999px;
-    background: rgba(20, 40, 90, 0.25);
-    color: #9CC4FF;
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    backdrop-filter: blur(4px);
-}
-
-/* Назва: чистий гротеск без великих літер, одним рядком, зі світлом */
 .more .biocore-title {
     margin: 0;
     font-family: var(--sans);
-    font-size: clamp(44px, 9.2vw, 140px);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: clamp(34px, 5vw, 64px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     text-transform: none;
-    color: #fff;
+    color: #FFF6EE;
     mix-blend-mode: normal;
-    filter: drop-shadow(0 0 28px rgba(70, 130, 255, 0.45));
+    text-shadow: 0 0 34px rgba(255, 120, 40, 0.35);
 }
 
-.more .biocore-title span {
-    background: linear-gradient(100deg, #FFFFFF 0%, #BFE0FF 30%, #6FA8FF 65%, #4C6BFF 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.more .biocore-lead {
+    margin-top: 16px;
+    font-family: var(--sans);
+    font-size: 16px;
+    color: #E9C9A9;
 }
 
-.more .biocore-sub {
-    margin-top: 30px;
-    color: #8FAED6;
-    font-size: 12px;
-    letter-spacing: 0.34em;
+.biocore-line {
+    width: min(720px, 92%);
+    height: 1px;
+    margin: 38px auto 30px;
+    background: linear-gradient(90deg, rgba(255, 138, 61, 0), rgba(255, 138, 61, 0.55), rgba(255, 138, 61, 0));
+}
+
+.more .biocore-desc {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: #DCD2CA;
+}
+
+.more .biocore-meta {
+    margin-top: 18px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
+    color: #9A8170;
 }
 .site-footer {
     display: flex;
