@@ -4,12 +4,15 @@
 #   on the "Linum" shortcut next to the folder (before that it has a standard icon).
 # Installed version (install.bat): Python lies in .venv.
 # Linum starts through pythonw.exe, so there is no black console window.
+# -UpdateOnly: only refresh shortcuts that already exist (new icon after an update), create nothing new.
+
+param([switch]$UpdateOnly)
 
 $root = Split-Path -Parent $PSScriptRoot
 $portable = Join-Path $root "python\pythonw.exe"
 $installed = Join-Path $root ".venv\Scripts\pythonw.exe"
 $main = Join-Path $root "main.py"
-$icon = Join-Path $root "assets\icons\exported\linum.ico"
+$icon = Join-Path $root "assets\icons\linum\linum-6.ico"  # new name with every icon: Windows caches icons by path
 if (Test-Path $portable) {
     $target = $portable
     # -E -s: ignore any other Python settings on this computer
@@ -28,7 +31,9 @@ $places = @(
     (Join-Path ([Environment]::GetFolderPath("Programs")) "")
 )
 foreach ($place in $places) {
-    $shortcut = $shell.CreateShortcut((Join-Path $place "Linum.lnk"))
+    $file = Join-Path $place "Linum.lnk"
+    if ($UpdateOnly -and -not (Test-Path $file)) { continue }
+    $shortcut = $shell.CreateShortcut($file)
     $shortcut.TargetPath = $target
     $shortcut.Arguments = $arguments
     $shortcut.WorkingDirectory = $root

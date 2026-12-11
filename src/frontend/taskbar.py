@@ -13,7 +13,10 @@ import uuid
 from ctypes import wintypes
 from pathlib import Path
 
-APP_ID = "Linum.App"
+# Windows запам'ятовує іконку на панелі завдань за цим ідентифікатором і не перечитує її,
+# навіть якщо файл іконки змінився. Тому при новій іконці змінюємо і ідентифікатор:
+# тоді Windows бере нову іконку в усіх, без жодних ручних дій.
+APP_ID = "Linum.App.6"
 # Група властивостей "AppUserModel" і номери властивостей у ній (з документації Windows)
 APP_USER_MODEL = "{9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3}"
 RELAUNCH_COMMAND, RELAUNCH_ICON, RELAUNCH_NAME, ID = 2, 3, 4, 5

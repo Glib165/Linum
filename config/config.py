@@ -8,7 +8,7 @@ APP_NAME = "Linum"
 # Він увімкнений лише на комп'ютері, де є файл config/developer. Цього файлу немає в Git,
 # тож у звичайних користувачів режиму розробника немає, і в самій програмі його не ввімкнути.
 DEVELOPER = (Path(__file__).parent / "developer").exists()
-APP_VERSION = "2.0.1"
+APP_VERSION = "2.0.2"
 IMAGE_WIDTH = 512
 IMAGE_HEIGHT = 512
 OUTPUTS_DIR = "outputs/generated"
@@ -82,5 +82,5 @@ REASONING = {
 DEFAULT_REASONING = "Середній"
 
 # Іконка програми
-ICON_PATH = "assets/icons/source/linum-icon-1-outline.jpg"
-ICO_PATH = "assets/icons/exported/linum.ico"
+ICON_PATH = "assets/icons/linum/linum-mark-1024.jpg"
+ICO_PATH = "assets/icons/linum/linum-6.ico"  # нове ім'я з кожною іконкою: Windows кешує іконку за шляхом

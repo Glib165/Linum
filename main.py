@@ -19,27 +19,37 @@ if listener is None:
 # а маленькі моделі Hugging Face у models/huggingface. Тоді беремо їх звідти, а не з системи.
 # Ollama слухає свій порт 11435, щоб не заважати Ollama, яка вже може бути встановлена.
 # Це треба зробити до імпорту бібліотек, бо вони читають ці змінні при імпорті.
-if (ROOT / "ollama" / "ollama.exe").exists():
+PORTABLE = (ROOT / "ollama" / "ollama.exe").exists()
+if PORTABLE:
     os.environ["OLLAMA_HOST"] = "127.0.0.1:11435"
     os.environ["OLLAMA_MODELS"] = str(ROOT / "ollama" / "models")
     os.environ["HF_HOME"] = str(ROOT / "models" / "huggingface")
 
-    # Ярлики: при першому запуску (і якщо папку потім перенесли) ставимо іконку Linum
-    # на ярлик поруч із папкою і створюємо ярлики на стільниці та в меню «Пуск».
+# Ярлики Windows (стільниця, меню «Пуск», ярлик поруч із папкою повної версії).
+# - Повна версія при першому запуску або після переносу папки: створюємо ярлики з іконкою Linum.
+# - Нова іконка (SHORTCUTS_VERSION змінилась): оновлюємо іконку в ярликах, які вже є,
+#   і в повній версії, і в установленій через install.bat. Нових ярликів при цьому не додаємо:
+#   якщо людина видалила ярлик зі стільниці, він не з'явиться знову.
+# SHORTCUTS_VERSION змінюємо разом з іконкою (і APP_ID у src/frontend/taskbar.py).
+SHORTCUTS_VERSION = "icon-linum-mark-v6"
+if sys.platform == "win32":
     marker = ROOT / "data" / "shortcuts.txt"
     try:
         made_for = marker.read_text(encoding="utf-8")
     except OSError:
         made_for = ""
-    if made_for != str(ROOT):
+    if made_for != f"{ROOT}|{SHORTCUTS_VERSION}":
         import subprocess
 
+        create = PORTABLE and made_for.split("|")[0] != str(ROOT)
+        command = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden",
+                   "-File", str(ROOT / "scripts" / "create_shortcut.ps1")]
+        if not create:
+            command.append("-UpdateOnly")
         try:
-            subprocess.Popen(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden",
-                              "-File", str(ROOT / "scripts" / "create_shortcut.ps1")],
-                             creationflags=subprocess.CREATE_NO_WINDOW)
+            subprocess.Popen(command, creationflags=subprocess.CREATE_NO_WINDOW)
             marker.parent.mkdir(exist_ok=True)
-            marker.write_text(str(ROOT), encoding="utf-8")
+            marker.write_text(f"{ROOT}|{SHORTCUTS_VERSION}", encoding="utf-8")
         except OSError:
             pass
 

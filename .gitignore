@@ -1,4 +1,4 @@
-﻿# Large model weights
+# Large model weights
 models/checkpoints/*
 models/loras/*
 models/embeddings/*
@@ -9,6 +9,7 @@ outputs/generated/*
 outputs/thumbnails/*
 outputs/tmp/*
 outputs/training/*
+outputs/layers/*
 
 # User uploads and datasets
 data/uploads/*
@@ -53,3 +54,10 @@ discord_bot/
 planner/
 # Робочі файли шрифту Linum (поки не опубліковано)
 font/
+
+# Робочі файли (не для GitHub)
+_scratch/
+Linum.lnk
+
+# Файли Visual Studio (стан робочого простору, локальна база)
+.vs/

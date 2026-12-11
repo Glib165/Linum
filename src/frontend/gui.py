@@ -436,8 +436,10 @@ class LinumApp(ctk.CTk):
 
     def _set_window_icon(self):
         # Своя іконка в панелі задач Windows, а не значок Python
+        from src.frontend.taskbar import APP_ID
+
         try:
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Linum.App")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID)
         except (AttributeError, OSError):
             pass
         ico_path = Path(ICO_PATH)
@@ -459,17 +461,10 @@ class LinumApp(ctk.CTk):
         self.after(300, lambda: describe_window(self, APP_NAME, self.icon_path))
 
     def tinted_logo(self, color, size):
-        # Оригінальна іконка Linum, перефарбована в потрібний колір, на прозорому тлі
-        # Лінії в оригіналі тонкі, при зменшенні вони блякнуть. Тому чим менша іконка,
-        # тим сильніше потовщуємо лінії перед зменшенням.
-        from PIL import ImageFilter
-
-        shrink = self.icon_mask.width / size
-        thicken = int(shrink * 0.8) // 2 * 2 + 1  # непарне число, як потрібно фільтру
-        mask = self.icon_mask
-        if thicken >= 3:
-            mask = mask.filter(ImageFilter.MaxFilter(thicken))
-        mask = mask.resize((size, size), Image.LANCZOS).point(lambda value: min(255, int(value * 1.4)))
+        # Оригінальна іконка Linum, перефарбована в потрібний колір, на прозорому тлі.
+        # Нитка в іконці вже потрібної товщини, тож лінії не потовщуємо (стара іконка мала
+        # дуже тонкі лінії, і їх доводилося робити товщими; з новою нитка ставала грубою).
+        mask = self.icon_mask.resize((size, size), Image.LANCZOS).point(lambda value: min(255, int(value * 1.4)))
         logo = Image.new("RGBA", (size, size), color)
         logo.putalpha(mask)
         return logo
